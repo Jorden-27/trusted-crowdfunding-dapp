@@ -1,6 +1,6 @@
 import React from "react";
 
-const Navbar = ({ account, setView, connectWallet }) => {
+const Navbar = ({ account, setView, connectWallet, disconnectWallet }) => {
   return (
     <nav className="navbar" style={styles.nav}>
       {/* Brand Logo */}
@@ -32,14 +32,17 @@ const Navbar = ({ account, setView, connectWallet }) => {
           </button>
         )}
 
+        {/* 🔷 Updated Button: Toggles between Connect and Disconnect */}
         <button 
           className="btn-primary" 
-          onClick={connectWallet} 
+          onClick={account ? disconnectWallet : connectWallet} 
           style={styles.walletBtn}
+          title={account ? "Click to Disconnect" : "Click to Connect"}
         >
           {account ? (
             <div style={styles.accountInfo}>
               <div style={styles.statusDot}></div>
+              {/* Shows Logout hint on hover via title attribute */}
               {account.slice(0, 6)}...{account.slice(-4)}
             </div>
           ) : (
@@ -102,7 +105,8 @@ const styles = {
   walletBtn: { 
     backgroundColor: "rgba(255, 255, 255, 0.05)",
     border: "1px solid rgba(255, 255, 255, 0.1)",
-    minWidth: "150px" 
+    minWidth: "150px",
+    cursor: "pointer"
   },
   accountInfo: { 
     display: "flex", 

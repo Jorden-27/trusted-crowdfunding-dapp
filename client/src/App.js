@@ -19,6 +19,11 @@ function App() {
   const [campaigns, setCampaigns] = useState([]);
 
   // --- Blockchain Connection ---
+  const disconnectWallet = () => {
+    setAccount("");
+    setContract(null);
+    setView("home"); // Optional: Redirect to home on logout
+  };
   const connectWallet = async () => {
     try {
       if (!window.ethereum) return alert("Please install MetaMask!");
@@ -67,6 +72,7 @@ function App() {
         account={account} 
         setView={setView} 
         connectWallet={connectWallet} 
+        disconnectWallet={disconnectWallet}
       />
 
       <main style={{ padding: "0 5%", maxWidth: "1200px", margin: "0 auto" }}>
