@@ -87,6 +87,7 @@ function App() {
                     campaign={c} 
                     contract={contract} 
                     reload={() => loadCampaigns(contract)} 
+                    account={account}
                   />
                 ))
               ) : (
